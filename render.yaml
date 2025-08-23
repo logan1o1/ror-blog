@@ -1,0 +1,33 @@
+# render.yaml
+services:
+  # === Web Service (Your Rails App) ===
+  - type: web
+    name: my-rails-app # Change this to your app's name
+    env: ruby
+    plan: free # Or "starter" for paid plans
+    buildCommand: "./bin/build.sh"
+    startCommand: "bundle exec puma -C config/puma.rb"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: my-app-database # Must match the database name below
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: my-app-redis # Must match the Redis name below
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false # Do not sync this, set it in the Render dashboard
+
+  # === PostgreSQL Database ===
+  - type: psql
+    name: my-app-database # Change this name if you want
+    plan: free # Or "starter"
+    databaseName: my_app_production # The name of the database
+    user: my_app_user
+
+  # === Redis Instance (for Caching/Action Cable/Sidekiq) ===
+  - type: redis
+    name: my-app-redis # Change this name if you want
+    plan: free # Or "starter"
