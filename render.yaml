@@ -21,7 +21,7 @@ services:
         sync: false # Do not sync this, set it in the Render dashboard
 
   # === PostgreSQL Database ===
-  - type: psql
+  - type: postgres
     name: my-app-database # Change this name if you want
     plan: free # Or "starter"
     databaseName: my_app_production # The name of the database
