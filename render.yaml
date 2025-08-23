@@ -18,7 +18,7 @@ services:
       - key: RAILS_MASTER_KEY
         sync: false
 
-  - type: psql
+  - type: pg
     name: ror-blog-db
     plan: free
     databaseName: ror_blog_production
